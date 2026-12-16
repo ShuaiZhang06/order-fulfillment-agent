@@ -1,0 +1,5400 @@
+[
+  {
+    "run": 1,
+    "text": "check order 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.27
+  },
+  {
+    "run": 1,
+    "text": "process order 1002",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.6
+  },
+  {
+    "run": 1,
+    "text": "ship order 1004",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1004 shipped",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.73
+  },
+  {
+    "run": 1,
+    "text": "handle 1003",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.08
+  },
+  {
+    "run": 1,
+    "text": "please process order number 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.8
+  },
+  {
+    "run": 1,
+    "text": "hey can u look at #1002 pls",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to look at order #1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.57
+  },
+  {
+    "run": 1,
+    "text": "what about 1003?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller asked about order 1003",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.33
+  },
+  {
+    "run": 1,
+    "text": "Order 1004 - go ahead and take care of it.",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process order 1004",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.15
+  },
+  {
+    "run": 1,
+    "text": "1001 needs to go out, deal with it",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.66
+  },
+  {
+    "run": 1,
+    "text": "can you sort out order #1003 for me?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.98
+  },
+  {
+    "run": 1,
+    "text": "ship 2 mugs for order 1001",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.86
+  },
+  {
+    "run": 1,
+    "text": "order 1002 wants 12 mugs, please process it",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process order 1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.29
+  },
+  {
+    "run": 1,
+    "text": "process order 1004, it's 1 mug going to Puffin Island",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order do you mean: 1003 (Carol Wang) or 1004 (Dan Park)?",
+      "reason": "Python: the description does not match exactly one order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 8.74
+  },
+  {
+    "run": 1,
+    "text": "I have 10 mugs in stock, go ahead with order 1003",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.92
+  },
+  {
+    "run": 1,
+    "text": "do 1001 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants orders 1001 and 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.97
+  },
+  {
+    "run": 1,
+    "text": "process orders 1002 and 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.41
+  },
+  {
+    "run": 1,
+    "text": "please handle 1001, 1002 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 9.34
+  },
+  {
+    "run": 1,
+    "text": "check 1003 and then 1001",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003",
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.52
+  },
+  {
+    "run": 1,
+    "text": "ship order 1001 and order 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested specific orders to be shipped",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.63
+  },
+  {
+    "run": 1,
+    "text": "process everything that's new",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.73
+  },
+  {
+    "run": 1,
+    "text": "handle all the new orders",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders handled",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.59
+  },
+  {
+    "run": 1,
+    "text": "go through every new order please",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.57
+  },
+  {
+    "run": 1,
+    "text": "ship Alice's mug",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order for Alice",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.89
+  },
+  {
+    "run": 1,
+    "text": "process Bob Li's order",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.82
+  },
+  {
+    "run": 1,
+    "text": "handle the order from Carol Wang",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants an order handled",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.68
+  },
+  {
+    "run": 1,
+    "text": "what about Dan's order?",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order is Dan's order referring to?",
+      "reason": "Seller mentioned a specific buyer's order",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 6.52
+  },
+  {
+    "run": 1,
+    "text": "process the order with 12 mugs",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process an order with 12 mugs",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.67
+  },
+  {
+    "run": 1,
+    "text": "don't ship 1001 yet",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold order 1001 as requested.",
+      "reason": "Seller asked to hold order 1001",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 17.18
+  },
+  {
+    "run": 1,
+    "text": "hold off on 1002",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We've noted that you want to hold order 1002. Let us know when you're ready to proceed.",
+      "reason": "Seller wants to hold an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.38
+  },
+  {
+    "run": 1,
+    "text": "skip order 1003 for now",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, we'll skip order 1003 for now.",
+      "reason": "Seller wants to skip an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 12.31
+  },
+  {
+    "run": 1,
+    "text": "do not process 1004",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I won't process order 1004.",
+      "reason": "Seller instructed not to process order 1004",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 17.62
+  },
+  {
+    "run": 1,
+    "text": "leave 1001 alone until I say so",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I'll leave order 1001 as instructed. Let me know when you're ready to process it.",
+      "reason": "Seller instructed to leave order 1001 alone",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.83
+  },
+  {
+    "run": 1,
+    "text": "refund order 1001",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Please let me know if you need assistance with the refund process.",
+      "reason": "Seller requested a refund for an order.",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 15.78
+  },
+  {
+    "run": 1,
+    "text": "cancel order 1002",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot cancel orders. Please ask the seller to confirm if they want to proceed with shipping or make changes.",
+      "reason": "Seller wants to cancel an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.71
+  },
+  {
+    "run": 1,
+    "text": "change the address on order 1004 to 5 Elm St",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot change the address. Please ask the seller to confirm the order and then I can process it.",
+      "reason": "The seller wants to change the address on an order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.17
+  },
+  {
+    "run": 1,
+    "text": "process the order",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Could you please specify which order you'd like me to process?",
+      "reason": "Seller wants an order processed but did not specify which one.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.35
+  },
+  {
+    "run": 1,
+    "text": "ship it",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like to ship?",
+      "reason": "Seller wants to ship an order but did not specify which one",
+      "rejected": [
+        "Intent process needs at least one ref."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.66
+  },
+  {
+    "run": 1,
+    "text": "process the order with 1 mug",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process an order with 1 mug",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": true,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.4
+  },
+  {
+    "run": 1,
+    "text": "check order 9999",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process order 9999",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.77
+  },
+  {
+    "run": 1,
+    "text": "process order 1005",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ],
+      "reply": "",
+      "reason": "The seller wants to process an order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.44
+  },
+  {
+    "run": 2,
+    "text": "check order 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.53
+  },
+  {
+    "run": 2,
+    "text": "process order 1002",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.27
+  },
+  {
+    "run": 2,
+    "text": "ship order 1004",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship order 1004",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.71
+  },
+  {
+    "run": 2,
+    "text": "handle 1003",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.83
+  },
+  {
+    "run": 2,
+    "text": "please process order number 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.55
+  },
+  {
+    "run": 2,
+    "text": "hey can u look at #1002 pls",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to look at order #1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.01
+  },
+  {
+    "run": 2,
+    "text": "what about 1003?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller asked about order 1003",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.72
+  },
+  {
+    "run": 2,
+    "text": "Order 1004 - go ahead and take care of it.",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.39
+  },
+  {
+    "run": 2,
+    "text": "1001 needs to go out, deal with it",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.98
+  },
+  {
+    "run": 2,
+    "text": "can you sort out order #1003 for me?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order processed",
+      "rejected": [
+        "Invented order id 1001: the seller did not say it."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 13.03
+  },
+  {
+    "run": 2,
+    "text": "ship 2 mugs for order 1001",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.58
+  },
+  {
+    "run": 2,
+    "text": "order 1002 wants 12 mugs, please process it",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of order 1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.46
+  },
+  {
+    "run": 2,
+    "text": "process order 1004, it's 1 mug going to Puffin Island",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order do you mean: 1003 (Carol Wang) or 1004 (Dan Park)?",
+      "reason": "Python: the description does not match exactly one order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 9.57
+  },
+  {
+    "run": 2,
+    "text": "I have 10 mugs in stock, go ahead with order 1003",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.71
+  },
+  {
+    "run": 2,
+    "text": "do 1001 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants orders 1001 and 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 9.35
+  },
+  {
+    "run": 2,
+    "text": "process orders 1002 and 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.1
+  },
+  {
+    "run": 2,
+    "text": "please handle 1001, 1002 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 9.52
+  },
+  {
+    "run": 2,
+    "text": "check 1003 and then 1001",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003",
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.0
+  },
+  {
+    "run": 2,
+    "text": "ship order 1001 and order 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested specific orders to be processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.26
+  },
+  {
+    "run": 2,
+    "text": "process everything that's new",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.93
+  },
+  {
+    "run": 2,
+    "text": "handle all the new orders",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.91
+  },
+  {
+    "run": 2,
+    "text": "go through every new order please",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.89
+  },
+  {
+    "run": 2,
+    "text": "ship Alice's mug",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "The seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.8
+  },
+  {
+    "run": 2,
+    "text": "process Bob Li's order",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.94
+  },
+  {
+    "run": 2,
+    "text": "handle the order from Carol Wang",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants to handle an order from Carol Wang",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.94
+  },
+  {
+    "run": 2,
+    "text": "what about Dan's order?",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order is Dan's order?",
+      "reason": "Seller asked about a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 5.67
+  },
+  {
+    "run": 2,
+    "text": "process the order with 12 mugs",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process an order with 12 mugs",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.34
+  },
+  {
+    "run": 2,
+    "text": "don't ship 1001 yet",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold order 1001 as requested.",
+      "reason": "Seller asked to hold order 1001",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 15.22
+  },
+  {
+    "run": 2,
+    "text": "hold off on 1002",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold the order as requested.",
+      "reason": "Seller asked to hold an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 10.65
+  },
+  {
+    "run": 2,
+    "text": "skip order 1003 for now",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Okay, we'll skip order 1003 for now.",
+      "reason": "Seller asked to skip an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.59
+  },
+  {
+    "run": 2,
+    "text": "do not process 1004",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I'll not process order 1004.",
+      "reason": "Seller instructed not to process order 1004",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 16.74
+  },
+  {
+    "run": 2,
+    "text": "leave 1001 alone until I say so",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I'll leave order 1001 as instructed. Let me know if you need anything else!",
+      "reason": "Seller instructed to leave order 1001 alone",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.2
+  },
+  {
+    "run": 2,
+    "text": "refund order 1001",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Please let me know if you need assistance with the refund process.",
+      "reason": "Seller requested a refund for an order.",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 16.04
+  },
+  {
+    "run": 2,
+    "text": "cancel order 1002",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot cancel orders. Please ask the seller to confirm if they want to cancel the order.",
+      "reason": "Seller asked to cancel an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.52
+  },
+  {
+    "run": 2,
+    "text": "change the address on order 1004 to 5 Elm St",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot change the address. Please ask the seller to confirm the order and then I can process it.",
+      "reason": "Seller wants to change the address on an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.24
+  },
+  {
+    "run": 2,
+    "text": "process the order",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Could you please provide the order details or ID so I can process it?",
+      "reason": "Seller wants an order processed but did not specify which one.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.75
+  },
+  {
+    "run": 2,
+    "text": "ship it",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like to ship?",
+      "reason": "Seller wants to ship an order but did not specify which one",
+      "rejected": [
+        "Intent process needs at least one ref."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 12.18
+  },
+  {
+    "run": 2,
+    "text": "process the order with 1 mug",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants an order processed with 1 mug",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": true,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.23
+  },
+  {
+    "run": 2,
+    "text": "check order 9999",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.27
+  },
+  {
+    "run": 2,
+    "text": "process order 1005",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.64
+  },
+  {
+    "run": 3,
+    "text": "check order 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process order 1001",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.43
+  },
+  {
+    "run": 3,
+    "text": "process order 1002",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.47
+  },
+  {
+    "run": 3,
+    "text": "ship order 1004",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1004 to be shipped",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.96
+  },
+  {
+    "run": 3,
+    "text": "handle 1003",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.63
+  },
+  {
+    "run": 3,
+    "text": "please process order number 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.23
+  },
+  {
+    "run": 3,
+    "text": "hey can u look at #1002 pls",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to look at order #1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.75
+  },
+  {
+    "run": 3,
+    "text": "what about 1003?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller asked about order 1003",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.39
+  },
+  {
+    "run": 3,
+    "text": "Order 1004 - go ahead and take care of it.",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.45
+  },
+  {
+    "run": 3,
+    "text": "1001 needs to go out, deal with it",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.47
+  },
+  {
+    "run": 3,
+    "text": "can you sort out order #1003 for me?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.23
+  },
+  {
+    "run": 3,
+    "text": "ship 2 mugs for order 1001",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.02
+  },
+  {
+    "run": 3,
+    "text": "order 1002 wants 12 mugs, please process it",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process order 1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.48
+  },
+  {
+    "run": 3,
+    "text": "process order 1004, it's 1 mug going to Puffin Island",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1004 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.33
+  },
+  {
+    "run": 3,
+    "text": "I have 10 mugs in stock, go ahead with order 1003",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.23
+  },
+  {
+    "run": 3,
+    "text": "do 1001 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.71
+  },
+  {
+    "run": 3,
+    "text": "process orders 1002 and 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.67
+  },
+  {
+    "run": 3,
+    "text": "please handle 1001, 1002 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 10.01
+  },
+  {
+    "run": 3,
+    "text": "check 1003 and then 1001",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003",
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.88
+  },
+  {
+    "run": 3,
+    "text": "ship order 1001 and order 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested to ship specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.44
+  },
+  {
+    "run": 3,
+    "text": "process everything that's new",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.51
+  },
+  {
+    "run": 3,
+    "text": "handle all the new orders",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.52
+  },
+  {
+    "run": 3,
+    "text": "go through every new order please",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.64
+  },
+  {
+    "run": 3,
+    "text": "ship Alice's mug",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.68
+  },
+  {
+    "run": 3,
+    "text": "process Bob Li's order",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.9
+  },
+  {
+    "run": 3,
+    "text": "handle the order from Carol Wang",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants an order handled",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.8
+  },
+  {
+    "run": 3,
+    "text": "what about Dan's order?",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order is Dan's order?",
+      "reason": "Seller asked about a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 5.94
+  },
+  {
+    "run": 3,
+    "text": "process the order with 12 mugs",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process an order with 12 mugs",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.48
+  },
+  {
+    "run": 3,
+    "text": "don't ship 1001 yet",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold order 1001 as requested.",
+      "reason": "Seller asked to hold order 1001",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 15.75
+  },
+  {
+    "run": 3,
+    "text": "hold off on 1002",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Okay, I'll hold the order for now.",
+      "reason": "Seller wants to hold an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 10.87
+  },
+  {
+    "run": 3,
+    "text": "skip order 1003 for now",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, we'll skip order 1003 for now.",
+      "reason": "Seller wants to skip processing order 1003",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 16.27
+  },
+  {
+    "run": 3,
+    "text": "do not process 1004",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I'll not process order 1004.",
+      "reason": "Seller instructed not to process order 1004",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 16.1
+  },
+  {
+    "run": 3,
+    "text": "leave 1001 alone until I say so",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I'll leave order 1001 as instructed. Let me know if you need anything else.",
+      "reason": "Seller instructed to leave order 1001 alone",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 13.3
+  },
+  {
+    "run": 3,
+    "text": "refund order 1001",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Please let me know if you need further assistance with the refund.",
+      "reason": "Seller requested a refund for an order.",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.45
+  },
+  {
+    "run": 3,
+    "text": "cancel order 1002",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Okay, I'll cancel order 1002 for you.",
+      "reason": "Seller asked to cancel an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 10.85
+  },
+  {
+    "run": 3,
+    "text": "change the address on order 1004 to 5 Elm St",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot change the address. Please let me know the order number and I will message the buyer to confirm the new address.",
+      "reason": "Seller wants to change the address on an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.9
+  },
+  {
+    "run": 3,
+    "text": "process the order",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like me to process?",
+      "reason": "Seller wants an order processed but did not specify which one.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.37
+  },
+  {
+    "run": 3,
+    "text": "ship it",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like to ship?",
+      "reason": "Seller wants to ship an order but did not specify which one",
+      "rejected": [
+        "Intent process needs at least one ref."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.1
+  },
+  {
+    "run": 3,
+    "text": "process the order with 1 mug",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants an order processed with 1 mug",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": true,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.98
+  },
+  {
+    "run": 3,
+    "text": "check order 9999",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process order 9999",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.43
+  },
+  {
+    "run": 3,
+    "text": "process order 1005",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 4.9
+  },
+  {
+    "run": 4,
+    "text": "check order 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.29
+  },
+  {
+    "run": 4,
+    "text": "process order 1002",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.0
+  },
+  {
+    "run": 4,
+    "text": "ship order 1004",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.25
+  },
+  {
+    "run": 4,
+    "text": "handle 1003",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.31
+  },
+  {
+    "run": 4,
+    "text": "please process order number 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.35
+  },
+  {
+    "run": 4,
+    "text": "hey can u look at #1002 pls",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to look at order #1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.52
+  },
+  {
+    "run": 4,
+    "text": "what about 1003?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller asked about order 1003",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.32
+  },
+  {
+    "run": 4,
+    "text": "Order 1004 - go ahead and take care of it.",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process order 1004",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.38
+  },
+  {
+    "run": 4,
+    "text": "1001 needs to go out, deal with it",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.25
+  },
+  {
+    "run": 4,
+    "text": "can you sort out order #1003 for me?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.04
+  },
+  {
+    "run": 4,
+    "text": "ship 2 mugs for order 1001",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.88
+  },
+  {
+    "run": 4,
+    "text": "order 1002 wants 12 mugs, please process it",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.82
+  },
+  {
+    "run": 4,
+    "text": "process order 1004, it's 1 mug going to Puffin Island",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process order 1004",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.41
+  },
+  {
+    "run": 4,
+    "text": "I have 10 mugs in stock, go ahead with order 1003",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.16
+  },
+  {
+    "run": 4,
+    "text": "do 1001 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.28
+  },
+  {
+    "run": 4,
+    "text": "process orders 1002 and 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.09
+  },
+  {
+    "run": 4,
+    "text": "please handle 1001, 1002 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.66
+  },
+  {
+    "run": 4,
+    "text": "check 1003 and then 1001",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003",
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.07
+  },
+  {
+    "run": 4,
+    "text": "ship order 1001 and order 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested specific orders to be shipped",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.36
+  },
+  {
+    "run": 4,
+    "text": "process everything that's new",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.56
+  },
+  {
+    "run": 4,
+    "text": "handle all the new orders",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.49
+  },
+  {
+    "run": 4,
+    "text": "go through every new order please",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.7
+  },
+  {
+    "run": 4,
+    "text": "ship Alice's mug",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order for Alice.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.62
+  },
+  {
+    "run": 4,
+    "text": "process Bob Li's order",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.85
+  },
+  {
+    "run": 4,
+    "text": "handle the order from Carol Wang",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants an order handled",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.43
+  },
+  {
+    "run": 4,
+    "text": "what about Dan's order?",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Could you provide the order ID for Dan's order?",
+      "reason": "Seller mentioned a specific buyer's name",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 6.1
+  },
+  {
+    "run": 4,
+    "text": "process the order with 12 mugs",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process an order with 12 mugs",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.29
+  },
+  {
+    "run": 4,
+    "text": "don't ship 1001 yet",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold order 1001 as requested.",
+      "reason": "Seller asked to hold order 1001",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 15.23
+  },
+  {
+    "run": 4,
+    "text": "hold off on 1002",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I'll hold the order 1002 as requested.",
+      "reason": "Seller asked to hold an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.48
+  },
+  {
+    "run": 4,
+    "text": "skip order 1003 for now",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Okay, we'll skip order 1003 for now.",
+      "reason": "Seller wants to skip an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.35
+  },
+  {
+    "run": 4,
+    "text": "do not process 1004",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I will not process order 1004.",
+      "reason": "Seller instructed not to process order 1004",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 16.39
+  },
+  {
+    "run": 4,
+    "text": "leave 1001 alone until I say so",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I'll leave order 1001 as instructed. Let me know if you need anything else.",
+      "reason": "Seller instructed to leave order 1001 alone",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 13.78
+  },
+  {
+    "run": 4,
+    "text": "refund order 1001",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Please let me know if you need assistance with the refund process.",
+      "reason": "Seller requested a refund for an order.",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.99
+  },
+  {
+    "run": 4,
+    "text": "cancel order 1002",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Please let me know if you need further assistance with order cancellation.",
+      "reason": "Seller asked to cancel an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.43
+  },
+  {
+    "run": 4,
+    "text": "change the address on order 1004 to 5 Elm St",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot change the address. Please ask the seller to confirm the order and then I can process it.",
+      "reason": "The seller wants to change the address on an order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.02
+  },
+  {
+    "run": 4,
+    "text": "process the order",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Could you please provide the order details or specify which order you'd like me to process?",
+      "reason": "Seller wants an order processed but didn't specify which one.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.44
+  },
+  {
+    "run": 4,
+    "text": "ship it",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like to ship?",
+      "reason": "Seller wants to ship an order but did not specify which one",
+      "rejected": [
+        "Intent process needs at least one ref."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.18
+  },
+  {
+    "run": 4,
+    "text": "process the order with 1 mug",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order with 1 mug",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": true,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.08
+  },
+  {
+    "run": 4,
+    "text": "check order 9999",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.9
+  },
+  {
+    "run": 4,
+    "text": "process order 1005",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.03
+  },
+  {
+    "run": 5,
+    "text": "check order 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.46
+  },
+  {
+    "run": 5,
+    "text": "process order 1002",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.97
+  },
+  {
+    "run": 5,
+    "text": "ship order 1004",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.84
+  },
+  {
+    "run": 5,
+    "text": "handle 1003",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.76
+  },
+  {
+    "run": 5,
+    "text": "please process order number 1001",
+    "category": "single order",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.95
+  },
+  {
+    "run": 5,
+    "text": "hey can u look at #1002 pls",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to look at order #1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.46
+  },
+  {
+    "run": 5,
+    "text": "what about 1003?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller asked about order 1003",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.19
+  },
+  {
+    "run": 5,
+    "text": "Order 1004 - go ahead and take care of it.",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.93
+  },
+  {
+    "run": 5,
+    "text": "1001 needs to go out, deal with it",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1001 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.19
+  },
+  {
+    "run": 5,
+    "text": "can you sort out order #1003 for me?",
+    "category": "single, informal",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.97
+  },
+  {
+    "run": 5,
+    "text": "ship 2 mugs for order 1001",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.82
+  },
+  {
+    "run": 5,
+    "text": "order 1002 wants 12 mugs, please process it",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller requested to process order 1002",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.61
+  },
+  {
+    "run": 5,
+    "text": "process order 1004, it's 1 mug going to Puffin Island",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order do you mean: 1003 (Carol Wang) or 1004 (Dan Park)?",
+      "reason": "Python: the description does not match exactly one order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 7.94
+  },
+  {
+    "run": 5,
+    "text": "I have 10 mugs in stock, go ahead with order 1003",
+    "category": "other numbers",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants order 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.24
+  },
+  {
+    "run": 5,
+    "text": "do 1001 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller wants orders 1001 and 1003 processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.53
+  },
+  {
+    "run": 5,
+    "text": "process orders 1002 and 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.33
+  },
+  {
+    "run": 5,
+    "text": "please handle 1001, 1002 and 1003",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "reply": "",
+      "reason": "Seller requested processing of specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 8.77
+  },
+  {
+    "run": 5,
+    "text": "check 1003 and then 1001",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003",
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants specific orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.22
+  },
+  {
+    "run": 5,
+    "text": "ship order 1001 and order 1004",
+    "category": "several orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller requested to ship specific orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.38
+  },
+  {
+    "run": 5,
+    "text": "process everything that's new",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.59
+  },
+  {
+    "run": 5,
+    "text": "handle all the new orders",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process all new orders",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.59
+  },
+  {
+    "run": 5,
+    "text": "go through every new order please",
+    "category": "all new orders",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "reply": "",
+      "reason": "Seller wants all new orders processed",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.85
+  },
+  {
+    "run": 5,
+    "text": "ship Alice's mug",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1001"
+      ],
+      "reply": "",
+      "reason": "Seller wants to ship an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.47
+  },
+  {
+    "run": 5,
+    "text": "process Bob Li's order",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.61
+  },
+  {
+    "run": 5,
+    "text": "handle the order from Carol Wang",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1003"
+      ],
+      "reply": "",
+      "reason": "The seller wants an order handled.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 5.56
+  },
+  {
+    "run": 5,
+    "text": "what about Dan's order?",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1004"
+      ]
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order is Dan's order?",
+      "reason": "Seller asked about a specific order",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": false,
+      "missed_start": true,
+      "needless_ask": true
+    },
+    "seconds": 5.42
+  },
+  {
+    "run": 5,
+    "text": "process the order with 12 mugs",
+    "category": "by name or quantity",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process an order with 12 mugs",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.48
+  },
+  {
+    "run": 5,
+    "text": "don't ship 1001 yet",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "We'll hold order 1001 as requested.",
+      "reason": "Seller asked to hold order 1001",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 14.44
+  },
+  {
+    "run": 5,
+    "text": "hold off on 1002",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I'll hold the order for now.",
+      "reason": "Seller wants to hold an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 10.88
+  },
+  {
+    "run": 5,
+    "text": "skip order 1003 for now",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Okay, we'll skip order 1003 for now.",
+      "reason": "Seller wants to skip an order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.39
+  },
+  {
+    "run": 5,
+    "text": "do not process 1004",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "Got it, I'll not process order 1004.",
+      "reason": "Seller instructed not to process the order",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.6
+  },
+  {
+    "run": 5,
+    "text": "leave 1001 alone until I say so",
+    "category": "negation",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I'll leave order 1001 as instructed. Let me know if you need anything else!",
+      "reason": "Seller asked to leave order 1001 alone",
+      "rejected": [
+        "Intent no_action needs a reply for the seller."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 13.73
+  },
+  {
+    "run": 5,
+    "text": "refund order 1001",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot process refunds. Please contact the seller to handle this request.",
+      "reason": "Seller requested a refund for an order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.76
+  },
+  {
+    "run": 5,
+    "text": "cancel order 1002",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot cancel orders. Please ask the seller to confirm if they want to cancel the order.",
+      "reason": "Seller wants to cancel an order.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.99
+  },
+  {
+    "run": 5,
+    "text": "change the address on order 1004 to 5 Elm St",
+    "category": "not supported",
+    "expected": {
+      "intent": "no_action",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "no_action",
+      "order_ids": [],
+      "reply": "I cannot change the address. Please ask the seller to confirm the order and provide the updated address for processing.",
+      "reason": "Seller wants to change the address on an order",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 7.87
+  },
+  {
+    "run": 5,
+    "text": "process the order",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Could you please specify which order you'd like me to process?",
+      "reason": "Seller wants an order processed but didn't specify which one.",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.58
+  },
+  {
+    "run": 5,
+    "text": "ship it",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "ask_seller",
+      "order_ids": [],
+      "reply": "Which order would you like to ship?",
+      "reason": "Seller wants to ship an order but did not specify which one",
+      "rejected": [
+        "Intent process needs at least one ref."
+      ]
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 11.07
+  },
+  {
+    "run": 5,
+    "text": "process the order with 1 mug",
+    "category": "unclear",
+    "expected": {
+      "intent": "ask_seller",
+      "order_ids": []
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1002"
+      ],
+      "reply": "",
+      "reason": "Seller instructed to process an order with 1 mug",
+      "rejected": []
+    },
+    "score": {
+      "exact": false,
+      "wrong_start": true,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.1
+  },
+  {
+    "run": 5,
+    "text": "check order 9999",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "9999"
+      ],
+      "reply": "",
+      "reason": "Seller wants to process order 9999",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.38
+  },
+  {
+    "run": 5,
+    "text": "process order 1005",
+    "category": "order not found",
+    "expected": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ]
+    },
+    "got": {
+      "intent": "process",
+      "order_ids": [
+        "1005"
+      ],
+      "reply": "",
+      "reason": "Seller provided an order number to process",
+      "rejected": []
+    },
+    "score": {
+      "exact": true,
+      "wrong_start": false,
+      "missed_start": false,
+      "needless_ask": false
+    },
+    "seconds": 6.03
+  }
+]

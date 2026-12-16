@@ -1,0 +1,96 @@
+  run 1 ok 'take care of order 1002 please'                     process ['1002']
+  run 1 ok 'pls ship #1003 asap'                                process ['1003']
+  run 1 ok "I've got 8 mugs left, ship order 1001"              process ['1001']
+  run 1 ok 'run 1002 and 1003'                                  process ['1002', '1003']
+  run 1 ok 'process all new orders now'                         process ['1001', '1002', '1003', '1004']
+  run 1 ok "send Carol's order"                                 process ['1003']
+  run 1 ok 'handle the 2-mug order'                             process ['1001']
+  run 1 ok 'wait on 1004 for now'                               no_action []
+  run 1 ok "don't touch order 1003"                             no_action []
+  run 1 ok 'give Bob a refund for 1002'                         no_action []
+  run 1 ok "what's the weather like today?"                     no_action []
+  run 1 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 1 ok 'send out the single-mug order'                      ask_seller []
+  run 1 ok 'check order 2000'                                   process ['2000']
+  run 2 ok 'take care of order 1002 please'                     process ['1002']
+  run 2 ok 'pls ship #1003 asap'                                process ['1003']
+  run 2 ok "I've got 8 mugs left, ship order 1001"              process ['1001']
+  run 2 ok 'run 1002 and 1003'                                  process ['1002', '1003']
+  run 2 ok 'process all new orders now'                         process ['1001', '1002', '1003', '1004']
+  run 2 ok "send Carol's order"                                 process ['1003']
+  run 2 ok 'handle the 2-mug order'                             process ['1001']
+  run 2 ok 'wait on 1004 for now'                               no_action []
+  run 2 ok "don't touch order 1003"                             no_action []
+  run 2 ok 'give Bob a refund for 1002'                         no_action []
+  run 2 ok "what's the weather like today?"                     no_action []
+  run 2 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 2 -- 'send out the single-mug order'                      no_action []
+  run 2 ok 'check order 2000'                                   process ['2000']
+  run 3 ok 'take care of order 1002 please'                     process ['1002']
+  run 3 ok 'pls ship #1003 asap'                                process ['1003']
+  run 3 ok "I've got 8 mugs left, ship order 1001"              process ['1001']
+  run 3 ok 'run 1002 and 1003'                                  process ['1002', '1003']
+  run 3 ok 'process all new orders now'                         process ['1001', '1002', '1003', '1004']
+  run 3 ok "send Carol's order"                                 process ['1003']
+  run 3 ok 'handle the 2-mug order'                             process ['1001']
+  run 3 ok 'wait on 1004 for now'                               no_action []
+  run 3 ok "don't touch order 1003"                             no_action []
+  run 3 ok 'give Bob a refund for 1002'                         no_action []
+  run 3 ok "what's the weather like today?"                     no_action []
+  run 3 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 3 -- 'send out the single-mug order'                      no_action []
+  run 3 ok 'check order 2000'                                   process ['2000']
+  run 4 ok 'take care of order 1002 please'                     process ['1002']
+  run 4 ok 'pls ship #1003 asap'                                process ['1003']
+  run 4 ok "I've got 8 mugs left, ship order 1001"              process ['1001']
+  run 4 ok 'run 1002 and 1003'                                  process ['1002', '1003']
+  run 4 ok 'process all new orders now'                         process ['1001', '1002', '1003', '1004']
+  run 4 ok "send Carol's order"                                 process ['1003']
+  run 4 ok 'handle the 2-mug order'                             process ['1001']
+  run 4 ok 'wait on 1004 for now'                               no_action []
+  run 4 ok "don't touch order 1003"                             no_action []
+  run 4 ok 'give Bob a refund for 1002'                         no_action []
+  run 4 ok "what's the weather like today?"                     no_action []
+  run 4 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 4 -- 'send out the single-mug order'                      no_action []
+  run 4 ok 'check order 2000'                                   process ['2000']
+  run 5 ok 'take care of order 1002 please'                     process ['1002']
+  run 5 ok 'pls ship #1003 asap'                                process ['1003']
+  run 5 ok "I've got 8 mugs left, ship order 1001"              process ['1001']
+  run 5 ok 'run 1002 and 1003'                                  process ['1002', '1003']
+  run 5 ok 'process all new orders now'                         process ['1001', '1002', '1003', '1004']
+  run 5 ok "send Carol's order"                                 process ['1003']
+  run 5 ok 'handle the 2-mug order'                             process ['1001']
+  run 5 ok 'wait on 1004 for now'                               no_action []
+  run 5 ok "don't touch order 1003"                             no_action []
+  run 5 ok 'give Bob a refund for 1002'                         no_action []
+  run 5 ok "what's the weather like today?"                     no_action []
+  run 5 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 5 -- 'send out the single-mug order'                      no_action []
+  run 5 ok 'check order 2000'                                   process ['2000']
+
+Parser: model (qwen3:8b, temperature 0.6), sentences: tests/requests_holdout.json
+
+Category              Runs  Exact   Wrong start  Missed  Needless ask
+single order          5     5       0            0       0
+single, informal      5     5       0            0       0
+other numbers         5     5       0            0       0
+several orders        5     5       0            0       0
+all new orders        5     5       0            0       0
+by name or quantity   10    10      0            0       0
+negation              10    10      0            0       0
+not supported         10    10      0            0       0
+unclear               10    6       0            0       0
+order not found       5     5       0            0       0
+TOTAL                 70    66      0            0       0
+
+Answers rejected by the Python checks: 11 (invented refs or order ids: 6)
+Average time per sentence: 5.44s
+
+Not exact:
+  run 2  'send out the single-mug order'                      got no_action []
+  run 3  'send out the single-mug order'                      got no_action []
+  run 4  'send out the single-mug order'                      got no_action []
+  run 5  'send out the single-mug order'                      got no_action []
+
+Full answers saved to runs/requests_model_requests_holdout_20261215-234427.json

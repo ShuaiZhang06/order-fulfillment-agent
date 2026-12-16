@@ -1,0 +1,4 @@
+{"order_id": "1001", "to": "Alice Chen", "message_type": "shipping_confirmation", "text": "Your order 1001 has been shipped. Tracking number: SIM10000001. Carrier: SimShip. Thank you for your purchase!", "time": "2026-12-15T23:52:25"}
+{"order_id": "1003", "to": "Carol Wang", "message_type": "missing_info_request", "text": "Please provide your address so we can ship your order.", "time": "2026-12-15T23:52:45"}
+{"order_id": "1002", "to": "Bob Li", "message_type": "cannot_ship_notice", "text": "We are unable to ship your order as there is not enough stock available. You requested 12 units, but only 8 are in stock.", "time": "2026-12-15T23:53:10"}
+{"order_id": "1004", "to": "Dan Park", "message_type": "cannot_ship_notice", "text": "We are unable to ship to 3 Harbor Rd, Puffin Island. The courier does not deliver to this address.", "time": "2026-12-15T23:53:28"}
