@@ -7,9 +7,9 @@ approvals and outbox in state/, and if the claim is not supported it returns
 ok=False with the list of unmet conditions, so the model can fix what it missed.
 """
 import store
-from tools import find_order, find_shipment, result, validate_order
+from tools import courier_serves, find_order, find_shipment, result, validate_order
 
-OUTCOMES = ["shipped", "cannot_ship", "needs_info", "declined", "not_found"]
+OUTCOMES = ["shipped", "awaiting_tracking", "cannot_ship", "needs_info", "declined", "not_found"]
 
 
 def finish(order_id, outcome, summary):
@@ -40,6 +40,8 @@ def check_claim(order_id, outcome):
         confirmations = [m["text"] for m in messages if m["message_type"] == "shipping_confirmation"]
         if shipment is None:
             unmet.append("no shipment was booked")
+        elif shipment["tracking_number"] is None:
+            unmet.append("the courier has not created the tracking number yet")
         if "approved" not in decisions:
             unmet.append("no seller approval on record")
         if not confirmations:
@@ -48,14 +50,27 @@ def check_claim(order_id, outcome):
             unmet.append("tracking number sent to buyer does not match the shipment")
         return unmet
 
+    if outcome == "awaiting_tracking":
+        # Booked, but the courier has not created the tracking number, so the buyer cannot be told yet.
+        if shipment is None:
+            unmet.append("no shipment was booked")
+        elif shipment["tracking_number"] is not None:
+            unmet.append("the tracking number is ready, so the order can be finished as shipped")
+        if "approved" not in decisions:
+            unmet.append("no seller approval on record")
+        if "shipping_confirmation" in sent_types:
+            unmet.append("buyer was told the order shipped")
+        return unmet
+
     # Every other outcome means nothing should have been booked.
     if shipment is not None:
         unmet.append("a shipment was booked")
     problems = validate_order(order, store.read_json("product.json"))
 
     if outcome == "cannot_ship":
-        if "insufficient_stock" not in problems:
-            unmet.append("order is not short of stock")
+        # Two reasons are real: not enough stock, or the courier does not deliver there.
+        if "insufficient_stock" not in problems and courier_serves(order["address"]):
+            unmet.append("order is not short of stock and the courier delivers to its address")
         if "cannot_ship_notice" not in sent_types:
             unmet.append("buyer was not sent a cannot_ship_notice")
 

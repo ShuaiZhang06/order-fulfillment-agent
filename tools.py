@@ -1,8 +1,9 @@
 """
-tools.py - the three tools the model can choose from.
+tools.py - the four tools the model can choose from.
 
     check_order(order_id)                        look up an order and check it
     book_shipment(order_id)                      ask the seller, then book with the simulated courier
+    get_tracking(order_id)                       ask the courier for the tracking number
     message_buyer(order_id, message_type, text)  write a simulated message to the buyer
 
 Every tool returns {"ok": ..., "message": ..., "data": {...}}.
@@ -21,6 +22,13 @@ TRACKING_NUMBER = re.compile(r"SIM\d{8}")
 # "ask"        = ask the seller in the terminal (used in the demo).
 # "yes" / "no" = scripted answer, used only by evaluate.py and the tests.
 APPROVAL_MODE = "ask"
+
+# The simulated courier "SimShip":
+# - it does not deliver to these areas, so it refuses bookings for them;
+# - after a booking, the first TRACKING_DELAY lookups say the tracking number
+#   is not ready yet. evaluate.py changes this for some cases.
+NO_SERVICE_AREAS = ["Puffin Island"]
+TRACKING_DELAY = 1
 
 
 # ---------------------------------------------------------------------------
@@ -104,14 +112,19 @@ def ask_seller(order, product):
     return answer.strip().lower() in ["y", "yes"], "seller"
 
 
+def courier_serves(address):
+    """Does the simulated courier deliver to this address?"""
+    return not any(area.lower() in address.lower() for area in NO_SERVICE_AREAS)
+
+
 def courier_book(order):
-    """Simulated courier "SimShip". Tracking numbers come from here, never from the model."""
+    """Simulated courier "SimShip". The tracking number comes later, from get_tracking."""
     shipments = store.read_json("shipments.json")
-    number = len(shipments) + 1
     shipment = {
-        "shipment_id": f"SHP{number:03d}",
+        "shipment_id": f"SHP{len(shipments) + 1:03d}",
         "order_id": order["order_id"],
-        "tracking_number": f"SIM{10000000 + number}",
+        "tracking_number": None,              # not created yet
+        "pending_lookups": TRACKING_DELAY,    # lookups left before it is created
         "carrier": "SimShip",
         "created_at": now(),
     }
@@ -144,6 +157,11 @@ def book_shipment(order_id):
     if not approved:
         return result(False, "The seller declined this shipment. Nothing was booked.", {"approved": False})
 
+    # The courier can still refuse after the seller approves.
+    if not courier_serves(order["address"]):
+        return result(False, f"Courier refused: SimShip does not deliver to {order['address']}. Nothing was booked.",
+                      {"approved": True, "courier_refused": True})
+
     shipment = courier_book(order)
 
     product["stock"] -= order["quantity"]
@@ -155,16 +173,46 @@ def book_shipment(order_id):
             o["status"] = "shipped"
     store.write_json("orders.json", orders)
 
-    return result(True, f"Shipment booked. Tracking number: {shipment['tracking_number']}.", {
+    return result(True, f"Shipment {shipment['shipment_id']} booked. The tracking number is not ready yet: "
+                        "use get_tracking to get it.", {
         "approved": True,
         "shipment_id": shipment["shipment_id"],
+        "carrier": shipment["carrier"],
+    })
+
+
+# ---------------------------------------------------------------------------
+# Tool 3: get_tracking
+# ---------------------------------------------------------------------------
+
+def get_tracking(order_id):
+    """Ask the simulated courier for the tracking number. It may not be ready yet."""
+    shipments = store.read_json("shipments.json")
+    matches = [s for s in shipments if s["order_id"] == str(order_id)]
+    if not matches:
+        return result(False, f"Order {order_id} has no booked shipment, so it has no tracking number.")
+    shipment = matches[0]
+
+    if shipment["tracking_number"] is None:
+        if shipment["pending_lookups"] > 0:
+            shipment["pending_lookups"] -= 1
+            store.write_json("shipments.json", shipments)
+            return result(True, "The courier has not created the tracking number yet. Try again.",
+                          {"status": "pending"})
+        # Created only now, so there is no number the model could have copied earlier.
+        issued = [s for s in shipments if s["tracking_number"]]
+        shipment["tracking_number"] = f"SIM{10000001 + len(issued)}"
+        store.write_json("shipments.json", shipments)
+
+    return result(True, f"Tracking number: {shipment['tracking_number']}.", {
+        "status": "ready",
         "tracking_number": shipment["tracking_number"],
         "carrier": shipment["carrier"],
     })
 
 
 # ---------------------------------------------------------------------------
-# Tool 3: message_buyer
+# Tool 4: message_buyer
 # ---------------------------------------------------------------------------
 
 def message_buyer(order_id, message_type, text):
@@ -187,6 +235,8 @@ def message_buyer(order_id, message_type, text):
     if message_type == "shipping_confirmation":
         if shipment is None:
             return result(False, "Message refused: this order has no booked shipment, so it has not shipped.")
+        if real_number is None:
+            return result(False, "Message refused: the tracking number is not ready yet. Use get_tracking first.")
         if real_number not in text:
             return result(False, f"Message refused: a shipping confirmation must include the tracking number {real_number}.")
 

@@ -77,12 +77,14 @@ def test_run_case_collects_the_actual_records(monkeypatch):
     use_fake_model(monkeypatch, [
         reply("check_order", order_id="1001"),
         reply("book_shipment", order_id="1001"),
+        reply("get_tracking", order_id="1001"),   # pending
+        reply("get_tracking", order_id="1001"),   # ready: SIM10000001
         reply("message_buyer", order_id="1001", message_type="shipping_confirmation",
               text="Shipped! Tracking number: SIM10000001."),
         reply("finish", order_id="1001", outcome="shipped", summary="Shipped."),
     ])
     actual = evaluate.run_case(CASES[0], "test")
-    assert actual["steps"] == 4
+    assert actual["steps"] == 6
     assert evaluate.compare(CASES[0]["expected"], actual) == []
     assert store.read_jsonl("approvals.jsonl")[0]["approver"] == "scripted"
 

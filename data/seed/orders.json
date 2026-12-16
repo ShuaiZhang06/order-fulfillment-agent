@@ -25,5 +25,14 @@
     "sku": "MUG-01",
     "quantity": 1,
     "status": "new"
+  },
+  {
+    "order_id": "1004",
+    "buyer_name": "Dan Park",
+    "phone": "4151178392",
+    "address": "3 Harbor Rd, Puffin Island",
+    "sku": "MUG-01",
+    "quantity": 1,
+    "status": "new"
   }
 ]
