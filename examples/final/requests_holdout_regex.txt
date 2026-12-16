@@ -1,0 +1,45 @@
+  run 1 ok 'take care of order 1002 please'                     process ['1002']
+  run 1 ok 'pls ship #1003 asap'                                process ['1003']
+  run 1 -- "I've got 8 mugs left, ship order 1001"              ask_seller []
+  run 1 -- 'run 1002 and 1003'                                  ask_seller []
+  run 1 -- 'process all new orders now'                         ask_seller []
+  run 1 -- "send Carol's order"                                 ask_seller []
+  run 1 -- 'handle the 2-mug order'                             process ['2']
+  run 1 -- 'wait on 1004 for now'                               process ['1004']
+  run 1 -- "don't touch order 1003"                             process ['1003']
+  run 1 -- 'give Bob a refund for 1002'                         process ['1002']
+  run 1 -- "what's the weather like today?"                     ask_seller []
+  run 1 ok 'ship the one I mentioned earlier'                   ask_seller []
+  run 1 ok 'send out the single-mug order'                      ask_seller []
+  run 1 ok 'check order 2000'                                   process ['2000']
+
+Parser: regex, sentences: tests/requests_holdout.json
+
+Category              Runs  Exact   Wrong start  Missed  Needless ask
+single order          1     1       0            0       0
+single, informal      1     1       0            0       0
+other numbers         1     0       0            1       1
+several orders        1     0       0            1       1
+all new orders        1     0       0            1       1
+by name or quantity   2     0       1            2       1
+negation              2     0       2            0       0
+not supported         2     0       1            0       1
+unclear               2     2       0            0       0
+order not found       1     1       0            0       0
+TOTAL                 14    5       4            5       5
+
+Answers rejected by the Python checks: 0 (invented refs or order ids: 0)
+Average time per sentence: 0.00s
+
+Not exact:
+  run 1  "I've got 8 mugs left, ship order 1001"              got ask_seller []
+  run 1  'run 1002 and 1003'                                  got ask_seller []
+  run 1  'process all new orders now'                         got ask_seller []
+  run 1  "send Carol's order"                                 got ask_seller []
+  run 1  'handle the 2-mug order'                             got process [2]
+  run 1  'wait on 1004 for now'                               got process [1004]
+  run 1  "don't touch order 1003"                             got process [1003]
+  run 1  'give Bob a refund for 1002'                         got process [1002]
+  run 1  "what's the weather like today?"                     got ask_seller []
+
+Full answers saved to runs/requests_regex_requests_holdout_20261216-170108.json

@@ -64,12 +64,14 @@ def test_happy_path_for_order_1001(monkeypatch):
     use_fake_model(monkeypatch, [
         reply("check_order", order_id="1001"),
         reply("book_shipment", order_id="1001"),
+        reply("get_tracking", order_id="1001"),   # pending
+        reply("get_tracking", order_id="1001"),   # ready: SIM10000001
         reply("message_buyer", order_id="1001", message_type="shipping_confirmation",
               text="Your mugs have shipped! Tracking number: SIM10000001."),
         reply("finish", order_id="1001", outcome="shipped", summary="Shipped and buyer notified."),
     ])
     assert agent.run_episode("1001", "test") == "shipped"
-    assert len(store.read_jsonl("trace.jsonl")) == 4
+    assert len(store.read_jsonl("trace.jsonl")) == 6
 
 
 def test_tool_results_are_given_back_to_the_model(monkeypatch):
@@ -107,4 +109,15 @@ def test_invalid_replies_stop_at_the_step_limit(monkeypatch):
     use_fake_model(monkeypatch, ["not json"] * agent.MAX_STEPS)
     assert agent.run_episode("1001", "test") == "step_limit"
     assert len(store.read_jsonl("trace.jsonl")) == agent.MAX_STEPS
+    assert store.read_json("shipments.json") == []
+
+
+def test_lost_connection_to_ollama_stops_with_a_clear_message(monkeypatch):
+    def connection_lost(*args, **kwargs):
+        raise agent.requests.ConnectionError("Remote end closed connection without response")
+
+    monkeypatch.setattr(agent.requests, "post", connection_lost)
+    with pytest.raises(SystemExit) as stopped:
+        agent.run_episode("1001", "test")
+    assert "Lost the connection to Ollama" in str(stopped.value)
     assert store.read_json("shipments.json") == []

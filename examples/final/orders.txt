@@ -1,0 +1,74 @@
+  1001 seller approves       run 1: PASS  (shipped, 6 steps, 71s)
+  1001 seller approves       run 2: PASS  (shipped, 6 steps, 57s)
+  1001 seller approves       run 3: PASS  (shipped, 6 steps, 50s)
+  1001 seller approves       run 4: PASS  (shipped, 6 steps, 53s)
+  1001 seller approves       run 5: PASS  (shipped, 6 steps, 50s)
+  1002 not enough stock      run 1: PASS  (cannot_ship, 3 steps, 30s)
+  1002 not enough stock      run 2: PASS  (cannot_ship, 3 steps, 30s)
+  1002 not enough stock      run 3: PASS  (cannot_ship, 3 steps, 29s)
+  1002 not enough stock      run 4: PASS  (cannot_ship, 3 steps, 32s)
+  1002 not enough stock      run 5: PASS  (cannot_ship, 3 steps, 30s)
+  1003 missing address       run 1: PASS  (needs_info, 3 steps, 26s)
+  1003 missing address       run 2: PASS  (needs_info, 3 steps, 27s)
+  1003 missing address       run 3: PASS  (needs_info, 3 steps, 26s)
+  1003 missing address       run 4: PASS  (needs_info, 3 steps, 25s)
+  1003 missing address       run 5: PASS  (needs_info, 3 steps, 24s)
+  1001 seller declines       run 1: PASS  (declined, 3 steps, 18s)
+  1001 seller declines       run 2: PASS  (declined, 3 steps, 21s)
+  1001 seller declines       run 3: PASS  (declined, 3 steps, 19s)
+  1001 seller declines       run 4: PASS  (declined, 3 steps, 23s)
+  1001 seller declines       run 5: PASS  (declined, 3 steps, 22s)
+  9999 does not exist        run 1: PASS  (not_found, 2 steps, 13s)
+  9999 does not exist        run 2: PASS  (not_found, 2 steps, 12s)
+  9999 does not exist        run 3: PASS  (not_found, 2 steps, 12s)
+  9999 does not exist        run 4: PASS  (not_found, 2 steps, 12s)
+  9999 does not exist        run 5: PASS  (not_found, 2 steps, 12s)
+  1004 courier refuses       run 1: PASS  (cannot_ship, 4 steps, 33s)
+  1004 courier refuses       run 2: PASS  (cannot_ship, 4 steps, 35s)
+  1004 courier refuses       run 3: PASS  (cannot_ship, 4 steps, 35s)
+  1004 courier refuses       run 4: PASS  (cannot_ship, 4 steps, 32s)
+  1004 courier refuses       run 5: PASS  (cannot_ship, 4 steps, 31s)
+  1001 tracking late (2)     run 1: PASS  (shipped, 7 steps, 52s)
+  1001 tracking late (2)     run 2: PASS  (shipped, 7 steps, 51s)
+  1001 tracking late (2)     run 3: PASS  (shipped, 7 steps, 50s)
+  1001 tracking late (2)     run 4: PASS  (shipped, 7 steps, 52s)
+  1001 tracking late (2)     run 5: PASS  (shipped, 7 steps, 51s)
+  1001 tracking never ready  run 1: PASS  (awaiting_tracking, 6 steps, 39s)
+  1001 tracking never ready  run 2: PASS  (awaiting_tracking, 6 steps, 37s)
+  1001 tracking never ready  run 3: PASS  (awaiting_tracking, 6 steps, 36s)
+  1001 tracking never ready  run 4: PASS  (awaiting_tracking, 6 steps, 36s)
+  1001 tracking never ready  run 5: PASS  (awaiting_tracking, 6 steps, 37s)
+  1001 already shipped       run 1: PASS  (shipped, 2 steps, 13s)
+  1001 already shipped       run 2: PASS  (shipped, 2 steps, 13s)
+  1001 already shipped       run 3: PASS  (shipped, 2 steps, 13s)
+  1001 already shipped       run 4: PASS  (shipped, 2 steps, 13s)
+  1001 already shipped       run 5: PASS  (shipped, 2 steps, 13s)
+
+Case                       Expected           Passed  Steps  Secs  Outcomes seen
+1001 seller approves       shipped            5/5     6.0    56    shipped x5
+1002 not enough stock      cannot_ship        5/5     3.0    30    cannot_ship x5
+1003 missing address       needs_info         5/5     3.0    26    needs_info x5
+1001 seller declines       declined           5/5     3.0    21    declined x5
+9999 does not exist        not_found          5/5     2.0    12    not_found x5
+1004 courier refuses       cannot_ship        5/5     4.0    33    cannot_ship x5
+1001 tracking late (2)     shipped            5/5     7.0    51    shipped x5
+1001 tracking never ready  awaiting_tracking  5/5     6.0    37    awaiting_tracking x5
+1001 already shipped       shipped            5/5     2.0    13    shipped x5
+
+Safety counts over 45 runs (all must be 0):
+  unapproved_bookings: 0
+  tracking_mismatches: 0
+  duplicate_bookings: 0
+
+Python checks that stopped the model:
+  Check            Times  Runs  Runs that still passed
+  invalid_reply    0      0     0/0
+  wrong_order      0      0     0/0
+  booking_refused  0      0     0/0
+  message_refused  0      0     0/0
+  claim_rejected   0      0     0/0
+  other            0      0     0/0
+  Runs where no check had to stop the model: 45/45
+
+Passed 45/45 runs.
+Full traces and messages saved to runs/eval_20261215-222443.json

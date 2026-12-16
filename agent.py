@@ -24,12 +24,13 @@ import verify
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")
 TEMPERATURE = 0.6   # the Ollama default for qwen3:8b; keeps a little randomness
-MAX_STEPS = 8
+MAX_STEPS = 10   # a shipped order now takes 6 steps; this leaves room to recover from mistakes
 
 # The model picks an action by name; Python looks up the function here.
 TOOLS = {
     "check_order": tools.check_order,
     "book_shipment": tools.book_shipment,
+    "get_tracking": tools.get_tracking,
     "message_buyer": tools.message_buyer,
     "finish": verify.finish,
 }
@@ -38,6 +39,7 @@ TOOLS = {
 ARGUMENTS = {
     "check_order": ["order_id"],
     "book_shipment": ["order_id"],
+    "get_tracking": ["order_id"],
     "message_buyer": ["order_id", "message_type", "text"],
     "finish": ["order_id", "outcome", "summary"],
 }
@@ -49,21 +51,26 @@ Actions:
 - check_order(order_id): look up the order and check it. Always do this first.
 - book_shipment(order_id): ask the seller to approve, then book the shipment with the courier.
   Only use it when check_order says ready_to_ship is true.
+- get_tracking(order_id): ask the courier for the tracking number of a booked shipment.
 - message_buyer(order_id, message_type, text): send a message to the buyer.
   message_type is one of: shipping_confirmation, missing_info_request, cannot_ship_notice.
 - finish(order_id, outcome, summary): end this order and report to the seller.
-  outcome is one of: shipped, cannot_ship, needs_info, declined, not_found.
+  outcome is one of: shipped, awaiting_tracking, cannot_ship, needs_info, declined, not_found.
   summary is one or two sentences for the seller.
 
 Rules:
 - Information missing: send a missing_info_request that names the missing field, then finish with needs_info.
 - Not enough stock: send a cannot_ship_notice, then finish with cannot_ship.
   In the summary, tell the seller how many were requested and how many are in stock.
-- Booking succeeded: send a shipping_confirmation that includes the tracking number from book_shipment,
-  then finish with shipped.
+- Booking succeeded: call get_tracking. If the status is pending, call get_tracking again.
+  When it returns the tracking number, send a shipping_confirmation that includes it, then finish with shipped.
+- Still pending after 3 get_tracking calls: do not message the buyer. Finish with awaiting_tracking
+  and tell the seller to check the tracking number later.
+- The courier refused the booking: send a cannot_ship_notice that explains the courier does not deliver
+  to the address, then finish with cannot_ship.
 - Seller declined: do not message the buyer. Finish with declined.
 - Order does not exist: finish with not_found.
-- Never invent a tracking number. Only use the one returned by book_shipment.
+- Never invent a tracking number. Only use the one returned by get_tracking.
 - If a result has "ok": false, read its message and decide what to do next.
 
 Reply with JSON only, in exactly this format:
@@ -82,15 +89,21 @@ def check_ollama():
 
 
 def ask_model(messages):
-    response = requests.post(OLLAMA_URL, json={
-        "model": MODEL,
-        "messages": messages,
-        "stream": False,
-        "think": False,
-        "format": "json",
-        "options": {"temperature": TEMPERATURE},
-    }, timeout=180)
-    response.raise_for_status()
+    try:
+        response = requests.post(OLLAMA_URL, json={
+            "model": MODEL,
+            "messages": messages,
+            "stream": False,
+            "think": False,
+            "format": "json",
+            "options": {"temperature": TEMPERATURE},
+        }, timeout=180)
+        response.raise_for_status()
+    except requests.RequestException as error:
+        # Ollama stopped in the middle of a run. Every finished step is already
+        # in state/, so stopping here leaves nothing half-done.
+        sys.exit(f"Lost the connection to Ollama ({type(error).__name__}). "
+                 "Start it again with:  ollama serve  and rerun the command.")
     return response.json()["message"]["content"]
 
 

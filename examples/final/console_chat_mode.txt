@@ -1,0 +1,126 @@
+Chat mode. Type a request such as "check order 1001", or: all, reset, quit
+
+seller> ship Alice's order
+Understood: process order 1001.  (Seller wants to ship an order)
+
+========== Order 1001 ==========
+
+[1001] step 1  MODEL   Check order status first
+           ACTION  check_order {"order_id": 1001}
+           RESULT  ok: Order is complete and in stock. Ready to ship.
+
+[1001] step 2  MODEL   Book shipment for order
+           ACTION  book_shipment {"order_id": 1001}
+
+  Order 1001: 2 x Ceramic Coffee Mug
+  Ship to: Alice Chen, 12 Maple St, Springfield, phone 9194050601
+  Approve shipment? [y/n] y
+           RESULT  ok: Shipment SHP001 booked. The tracking number is not ready yet: use get_tracking to get it.
+
+[1001] step 3  MODEL   Get tracking number for shipment
+           ACTION  get_tracking {"order_id": 1001}
+           RESULT  ok: The courier has not created the tracking number yet. Try again.
+
+[1001] step 4  MODEL   Check tracking status again
+           ACTION  get_tracking {"order_id": 1001}
+           RESULT  ok: Tracking number: SIM10000001.
+
+[1001] step 5  MODEL   Send shipping confirmation with tracking number
+           ACTION  message_buyer {"order_id": 1001, "message_type": "shipping_confirmation", "text": "Your order 1001 has been shipped. Tracking number: SIM10000001. Carrier: SimShip. Thank you for your purchase!"}
+           RESULT  ok: Message sent to Alice Chen (simulated).
+
+[1001] step 6  MODEL   Finish order with shipped status
+           ACTION  finish {"order_id": 1001, "outcome": "shipped", "summary": "Order 1001 has been shipped. Tracking number: SIM10000001. Carrier: SimShip. Thank you for your purchase!"}
+           RESULT  ok: Verified: order 1001 is 'shipped'.
+
+[1001] DONE  outcome 'shipped' verified.
+           Report to seller: Order 1001 has been shipped. Tracking number: SIM10000001. Carrier: SimShip. Thank you for your purchase!
+
+========== Summary ==========
+  Order 1001: shipped
+  Records: state/trace.jsonl, state/outbox.jsonl, state/shipments.json
+
+seller> process the order with 1 mug
+agent> Which order do you mean: 1003 (Carol Wang) or 1004 (Dan Park)?
+
+seller> Carol's
+Understood: process order 1003.  (Identified order by buyer)
+
+========== Order 1003 ==========
+
+[1003] step 1  MODEL   Check the order details first
+           ACTION  check_order {"order_id": 1003}
+           RESULT  ok: Order cannot be shipped yet: missing_field:address
+
+[1003] step 2  MODEL   Request missing address information from the buyer
+           ACTION  message_buyer {"order_id": 1003, "message_type": "missing_info_request", "text": "Please provide your address so we can ship your order."}
+           RESULT  ok: Message sent to Carol Wang (simulated).
+
+[1003] step 3  MODEL   Finish the order since missing info was requested
+           ACTION  finish {"order_id": 1003, "outcome": "needs_info", "summary": "The buyer needs to provide their address for the order to be shipped."}
+           RESULT  ok: Verified: order 1003 is 'needs_info'.
+
+[1003] DONE  outcome 'needs_info' verified.
+           Report to seller: The buyer needs to provide their address for the order to be shipped.
+
+========== Summary ==========
+  Order 1003: needs_info
+  Records: state/trace.jsonl, state/outbox.jsonl, state/shipments.json
+
+seller> hold off on 1002
+agent> OK, I have not started any order.
+
+seller> refund order 1001
+agent> I cannot process refunds. Please ask the seller to handle this.
+
+seller> process 1002 and 1004
+Understood: process order 1002, 1004.  (Seller wants orders processed)
+
+========== Order 1002 ==========
+
+[1002] step 1  MODEL   Check order status first
+           ACTION  check_order {"order_id": 1002}
+           RESULT  ok: Order cannot be shipped yet: insufficient_stock
+
+[1002] step 2  MODEL   Insufficient stock to ship
+           ACTION  message_buyer {"order_id": 1002, "message_type": "cannot_ship_notice", "text": "We are unable to ship your order as there is not enough stock available. You requested 12 units, but only 8 are in stock."}
+           RESULT  ok: Message sent to Bob Li (simulated).
+
+[1002] step 3  MODEL   Order cannot be shipped due to insufficient stock
+           ACTION  finish {"order_id": 1002, "outcome": "cannot_ship", "summary": "The order cannot be shipped as there is not enough stock. You requested 12 units, but only 8 are in stock."}
+           RESULT  ok: Verified: order 1002 is 'cannot_ship'.
+
+[1002] DONE  outcome 'cannot_ship' verified.
+           Report to seller: The order cannot be shipped as there is not enough stock. You requested 12 units, but only 8 are in stock.
+
+========== Order 1004 ==========
+
+[1004] step 1  MODEL   Check order status first
+           ACTION  check_order {"order_id": 1004}
+           RESULT  ok: Order is complete and in stock. Ready to ship.
+
+[1004] step 2  MODEL   Book shipment for order
+           ACTION  book_shipment {"order_id": 1004}
+
+  Order 1004: 1 x Ceramic Coffee Mug
+  Ship to: Dan Park, 3 Harbor Rd, Puffin Island, phone 4151178392
+  Approve shipment? [y/n] y
+           RESULT  FAILED: Courier refused: SimShip does not deliver to 3 Harbor Rd, Puffin Island. Nothing was booked.
+
+[1004] step 3  MODEL   Courier refused delivery to address
+           ACTION  message_buyer {"order_id": 1004, "message_type": "cannot_ship_notice", "text": "We are unable to ship to 3 Harbor Rd, Puffin Island. The courier does not deliver to this address."}
+           RESULT  ok: Message sent to Dan Park (simulated).
+
+[1004] step 4  MODEL   Finish order with cannot_ship
+           ACTION  finish {"order_id": 1004, "outcome": "cannot_ship", "summary": "The courier refused to deliver to 3 Harbor Rd, Puffin Island. The order cannot be shipped."}
+           RESULT  ok: Verified: order 1004 is 'cannot_ship'.
+
+[1004] DONE  outcome 'cannot_ship' verified.
+           Report to seller: The courier refused to deliver to 3 Harbor Rd, Puffin Island. The order cannot be shipped.
+
+========== Summary ==========
+  Order 1002: cannot_ship
+  Order 1004: cannot_ship
+  Records: state/trace.jsonl, state/outbox.jsonl, state/shipments.json
+
+seller> quit

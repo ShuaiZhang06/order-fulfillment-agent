@@ -11,3 +11,5 @@ def fresh_state(tmp_path, monkeypatch):
     store.reset()
     # Tests answer the approval prompt with a scripted "yes" unless they say otherwise.
     monkeypatch.setattr(tools, "APPROVAL_MODE", "yes")
+    # The first tracking lookup after a booking says "pending", as in the demo.
+    monkeypatch.setattr(tools, "TRACKING_DELAY", 1)

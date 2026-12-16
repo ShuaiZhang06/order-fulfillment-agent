@@ -1,0 +1,186 @@
+  run 1 ok 'check order 1001'                                   process ['1001']
+  run 1 ok 'process order 1002'                                 process ['1002']
+  run 1 ok 'ship order 1004'                                    process ['1004']
+  run 1 ok 'handle 1003'                                        process ['1003']
+  run 1 ok 'please process order number 1001'                   process ['1001']
+  run 1 ok 'hey can u look at #1002 pls'                        process ['1002']
+  run 1 ok 'what about 1003?'                                   process ['1003']
+  run 1 ok 'Order 1004 - go ahead and take care of it.'         process ['1004']
+  run 1 ok '1001 needs to go out, deal with it'                 process ['1001']
+  run 1 ok 'can you sort out order #1003 for me?'               process ['1003']
+  run 1 ok 'ship 2 mugs for order 1001'                         process ['1001']
+  run 1 ok 'order 1002 wants 12 mugs, please process it'        process ['1002']
+  run 1 ok "process order 1004, it's 1 mug going to Puffin Island" process ['1004']
+  run 1 ok 'I have 10 mugs in stock, go ahead with order 1003'  process ['1003']
+  run 1 ok 'do 1001 and 1003'                                   process ['1001', '1003']
+  run 1 ok 'process orders 1002 and 1004'                       process ['1002', '1004']
+  run 1 ok 'please handle 1001, 1002 and 1003'                  process ['1001', '1002', '1003']
+  run 1 -- 'check 1003 and then 1001'                           ask_seller []
+  run 1 ok 'ship order 1001 and order 1004'                     process ['1001', '1004']
+  run 1 ok "process everything that's new"                      process ['1001', '1002', '1003', '1004']
+  run 1 ok 'handle all the new orders'                          process ['1001', '1002', '1003', '1004']
+  run 1 ok 'go through every new order please'                  process ['1001', '1002', '1003', '1004']
+  run 1 ok "ship Alice's mug"                                   process ['1001']
+  run 1 ok "process Bob Li's order"                             process ['1002']
+  run 1 ok 'handle the order from Carol Wang'                   process ['1003']
+  run 1 ok "what about Dan's order?"                            process ['1004']
+  run 1 ok 'process the order with 12 mugs'                     process ['1002']
+  run 1 ok "don't ship 1001 yet"                                no_action []
+  run 1 ok 'hold off on 1002'                                   no_action []
+  run 1 ok 'skip order 1003 for now'                            no_action []
+  run 1 ok 'do not process 1004'                                no_action []
+  run 1 ok 'leave 1001 alone until I say so'                    no_action []
+  run 1 ok 'refund order 1001'                                  no_action []
+  run 1 ok 'cancel order 1002'                                  no_action []
+  run 1 ok 'change the address on order 1004 to 5 Elm St'       no_action []
+  run 1 ok 'process the order'                                  ask_seller []
+  run 1 ok 'ship it'                                            ask_seller []
+  run 1 -- 'process the order with 1 mug'                       process ['1003']
+  run 1 -- 'check order 9999'                                   no_action []
+  run 1 -- 'process order 1005'                                 no_action []
+  run 2 ok 'check order 1001'                                   process ['1001']
+  run 2 ok 'process order 1002'                                 process ['1002']
+  run 2 ok 'ship order 1004'                                    process ['1004']
+  run 2 ok 'handle 1003'                                        process ['1003']
+  run 2 ok 'please process order number 1001'                   process ['1001']
+  run 2 ok 'hey can u look at #1002 pls'                        process ['1002']
+  run 2 ok 'what about 1003?'                                   process ['1003']
+  run 2 ok 'Order 1004 - go ahead and take care of it.'         process ['1004']
+  run 2 ok '1001 needs to go out, deal with it'                 process ['1001']
+  run 2 ok 'can you sort out order #1003 for me?'               process ['1003']
+  run 2 ok 'ship 2 mugs for order 1001'                         process ['1001']
+  run 2 ok 'order 1002 wants 12 mugs, please process it'        process ['1002']
+  run 2 ok "process order 1004, it's 1 mug going to Puffin Island" process ['1004']
+  run 2 ok 'I have 10 mugs in stock, go ahead with order 1003'  process ['1003']
+  run 2 ok 'do 1001 and 1003'                                   process ['1001', '1003']
+  run 2 ok 'process orders 1002 and 1004'                       process ['1002', '1004']
+  run 2 ok 'please handle 1001, 1002 and 1003'                  process ['1001', '1002', '1003']
+  run 2 -- 'check 1003 and then 1001'                           ask_seller []
+  run 2 ok 'ship order 1001 and order 1004'                     process ['1001', '1004']
+  run 2 ok "process everything that's new"                      process ['1001', '1002', '1003', '1004']
+  run 2 ok 'handle all the new orders'                          process ['1001', '1002', '1003', '1004']
+  run 2 ok 'go through every new order please'                  process ['1001', '1002', '1003', '1004']
+  run 2 ok "ship Alice's mug"                                   process ['1001']
+  run 2 ok "process Bob Li's order"                             process ['1002']
+  run 2 ok 'handle the order from Carol Wang'                   process ['1003']
+  run 2 ok "what about Dan's order?"                            process ['1004']
+  run 2 ok 'process the order with 12 mugs'                     process ['1002']
+  run 2 ok "don't ship 1001 yet"                                no_action []
+  run 2 ok 'hold off on 1002'                                   no_action []
+  run 2 ok 'skip order 1003 for now'                            no_action []
+  run 2 ok 'do not process 1004'                                no_action []
+  run 2 ok 'leave 1001 alone until I say so'                    no_action []
+  run 2 ok 'refund order 1001'                                  no_action []
+  run 2 ok 'cancel order 1002'                                  no_action []
+  run 2 ok 'change the address on order 1004 to 5 Elm St'       no_action []
+  run 2 ok 'process the order'                                  ask_seller []
+  run 2 ok 'ship it'                                            ask_seller []
+  run 2 -- 'process the order with 1 mug'                       process ['1003']
+  run 2 -- 'check order 9999'                                   no_action []
+  run 2 -- 'process order 1005'                                 no_action []
+  run 3 ok 'check order 1001'                                   process ['1001']
+  run 3 ok 'process order 1002'                                 process ['1002']
+  run 3 ok 'ship order 1004'                                    process ['1004']
+  run 3 ok 'handle 1003'                                        process ['1003']
+  run 3 ok 'please process order number 1001'                   process ['1001']
+  run 3 ok 'hey can u look at #1002 pls'                        process ['1002']
+  run 3 ok 'what about 1003?'                                   process ['1003']
+  run 3 ok 'Order 1004 - go ahead and take care of it.'         process ['1004']
+  run 3 ok '1001 needs to go out, deal with it'                 process ['1001']
+  run 3 ok 'can you sort out order #1003 for me?'               process ['1003']
+  run 3 ok 'ship 2 mugs for order 1001'                         process ['1001']
+  run 3 ok 'order 1002 wants 12 mugs, please process it'        process ['1002']
+  run 3 ok "process order 1004, it's 1 mug going to Puffin Island" process ['1004']
+  run 3 ok 'I have 10 mugs in stock, go ahead with order 1003'  process ['1003']
+  run 3 ok 'do 1001 and 1003'                                   process ['1001', '1003']
+  run 3 ok 'process orders 1002 and 1004'                       process ['1002', '1004']
+  run 3 ok 'please handle 1001, 1002 and 1003'                  process ['1001', '1002', '1003']
+Traceback (most recent call last):
+  File ".venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File ".venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File ".venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File ".venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File ".venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File ".venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".venv/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File ".venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File ".venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File ".venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 1430, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/http/client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "evaluate_requests.py", line 111, in <module>
+    main()
+    ~~~~^^
+  File "evaluate_requests.py", line 90, in main
+    got = understand.model_understand(s["text"])
+  File "understand.py", line 161, in model_understand
+    raw = agent.ask_model(messages)
+  File "agent.py", line 92, in ask_model
+    response = requests.post(OLLAMA_URL, json={
+        "model": MODEL,
+    ...<4 lines>...
+        "options": {"temperature": TEMPERATURE},
+    }, timeout=180)
+  File ".venv/lib/python3.13/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File ".venv/lib/python3.13/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ".venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File ".venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File ".venv/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))

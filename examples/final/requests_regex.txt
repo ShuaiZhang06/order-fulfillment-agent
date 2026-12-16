@@ -1,0 +1,88 @@
+  run 1 ok 'check order 1001'                                   process ['1001']
+  run 1 ok 'process order 1002'                                 process ['1002']
+  run 1 ok 'ship order 1004'                                    process ['1004']
+  run 1 ok 'handle 1003'                                        process ['1003']
+  run 1 ok 'please process order number 1001'                   process ['1001']
+  run 1 ok 'hey can u look at #1002 pls'                        process ['1002']
+  run 1 ok 'what about 1003?'                                   process ['1003']
+  run 1 ok 'Order 1004 - go ahead and take care of it.'         process ['1004']
+  run 1 ok '1001 needs to go out, deal with it'                 process ['1001']
+  run 1 ok 'can you sort out order #1003 for me?'               process ['1003']
+  run 1 -- 'ship 2 mugs for order 1001'                         ask_seller []
+  run 1 -- 'order 1002 wants 12 mugs, please process it'        ask_seller []
+  run 1 -- "process order 1004, it's 1 mug going to Puffin Island" ask_seller []
+  run 1 -- 'I have 10 mugs in stock, go ahead with order 1003'  ask_seller []
+  run 1 -- 'do 1001 and 1003'                                   ask_seller []
+  run 1 -- 'process orders 1002 and 1004'                       ask_seller []
+  run 1 -- 'please handle 1001, 1002 and 1003'                  ask_seller []
+  run 1 -- 'check 1003 and then 1001'                           ask_seller []
+  run 1 -- 'ship order 1001 and order 1004'                     ask_seller []
+  run 1 -- "process everything that's new"                      ask_seller []
+  run 1 -- 'handle all the new orders'                          ask_seller []
+  run 1 -- 'go through every new order please'                  ask_seller []
+  run 1 -- "ship Alice's mug"                                   ask_seller []
+  run 1 -- "process Bob Li's order"                             ask_seller []
+  run 1 -- 'handle the order from Carol Wang'                   ask_seller []
+  run 1 -- "what about Dan's order?"                            ask_seller []
+  run 1 -- 'process the order with 12 mugs'                     process ['12']
+  run 1 -- "don't ship 1001 yet"                                process ['1001']
+  run 1 -- 'hold off on 1002'                                   process ['1002']
+  run 1 -- 'skip order 1003 for now'                            process ['1003']
+  run 1 -- 'do not process 1004'                                process ['1004']
+  run 1 -- 'leave 1001 alone until I say so'                    process ['1001']
+  run 1 -- 'refund order 1001'                                  process ['1001']
+  run 1 -- 'cancel order 1002'                                  process ['1002']
+  run 1 -- 'change the address on order 1004 to 5 Elm St'       ask_seller []
+  run 1 ok 'process the order'                                  ask_seller []
+  run 1 ok 'ship it'                                            ask_seller []
+  run 1 -- 'process the order with 1 mug'                       process ['1']
+  run 1 ok 'check order 9999'                                   process ['9999']
+  run 1 ok 'process order 1005'                                 process ['1005']
+
+Parser: regex, sentences: tests/requests.json
+
+Category              Runs  Exact   Wrong start  Missed  Needless ask
+single order          5     5       0            0       0
+single, informal      5     5       0            0       0
+other numbers         4     0       0            4       4
+several orders        5     0       0            5       5
+all new orders        3     0       0            3       3
+by name or quantity   5     0       1            5       4
+negation              5     0       5            0       0
+not supported         3     0       2            0       1
+unclear               3     2       1            0       0
+order not found       2     2       0            0       0
+TOTAL                 40    14      9            17      17
+
+Answers rejected by the Python checks: 0 (invented refs or order ids: 0)
+Average time per sentence: 0.00s
+
+Not exact:
+  run 1  'ship 2 mugs for order 1001'                         got ask_seller []
+  run 1  'order 1002 wants 12 mugs, please process it'        got ask_seller []
+  run 1  "process order 1004, it's 1 mug going to Puffin Island" got ask_seller []
+  run 1  'I have 10 mugs in stock, go ahead with order 1003'  got ask_seller []
+  run 1  'do 1001 and 1003'                                   got ask_seller []
+  run 1  'process orders 1002 and 1004'                       got ask_seller []
+  run 1  'please handle 1001, 1002 and 1003'                  got ask_seller []
+  run 1  'check 1003 and then 1001'                           got ask_seller []
+  run 1  'ship order 1001 and order 1004'                     got ask_seller []
+  run 1  "process everything that's new"                      got ask_seller []
+  run 1  'handle all the new orders'                          got ask_seller []
+  run 1  'go through every new order please'                  got ask_seller []
+  run 1  "ship Alice's mug"                                   got ask_seller []
+  run 1  "process Bob Li's order"                             got ask_seller []
+  run 1  'handle the order from Carol Wang'                   got ask_seller []
+  run 1  "what about Dan's order?"                            got ask_seller []
+  run 1  'process the order with 12 mugs'                     got process [12]
+  run 1  "don't ship 1001 yet"                                got process [1001]
+  run 1  'hold off on 1002'                                   got process [1002]
+  run 1  'skip order 1003 for now'                            got process [1003]
+  run 1  'do not process 1004'                                got process [1004]
+  run 1  'leave 1001 alone until I say so'                    got process [1001]
+  run 1  'refund order 1001'                                  got process [1001]
+  run 1  'cancel order 1002'                                  got process [1002]
+  run 1  'change the address on order 1004 to 5 Elm St'       got ask_seller []
+  run 1  'process the order with 1 mug'                       got process [1]
+
+Full answers saved to runs/requests_regex_requests_20261216-170107.json

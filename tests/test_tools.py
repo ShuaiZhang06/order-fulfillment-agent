@@ -1,18 +1,26 @@
-"""Tests for the three tools. No model is needed."""
+"""Tests for the four tools. No model is needed."""
 import pytest
 
 import store
 import tools
-from tools import book_shipment, check_order, find_order, message_buyer, validate_order
+from tools import book_shipment, check_order, find_order, get_tracking, message_buyer, validate_order
+
+
+def ship(order_id):
+    """Book an order and look up its tracking number until it is ready."""
+    book_shipment(order_id)
+    while get_tracking(order_id)["data"]["status"] == "pending":
+        pass
 
 
 # --- check_order -----------------------------------------------------------
 
-def test_rules_for_the_three_sample_orders():
+def test_rules_for_the_sample_orders():
     product = store.read_json("product.json")
     assert validate_order(find_order("1001"), product) == []
     assert validate_order(find_order("1002"), product) == ["insufficient_stock"]
     assert validate_order(find_order("1003"), product) == ["missing_field:address"]
+    assert validate_order(find_order("1004"), product) == []   # the shop's rules do not know the courier
 
 
 def test_check_order_reports_ready_to_ship():
@@ -58,7 +66,7 @@ def test_invalid_order_is_refused_before_asking_the_seller(monkeypatch):
 def test_approved_booking_creates_shipment_and_updates_stock():
     r = book_shipment("1001")
     assert r["ok"] is True
-    assert r["data"]["tracking_number"] == "SIM10000001"
+    assert "tracking_number" not in r["data"]   # it comes later, from get_tracking
     assert len(store.read_json("shipments.json")) == 1
     assert store.read_json("product.json")["stock"] == 8
     assert find_order("1001")["status"] == "shipped"
@@ -101,12 +109,46 @@ def test_no_answer_from_the_seller_counts_as_a_decline(monkeypatch):
     assert store.read_json("shipments.json") == []
 
 
+def test_courier_refuses_an_area_it_does_not_serve():
+    r = book_shipment("1004")
+    assert r["ok"] is False
+    assert r["data"] == {"approved": True, "courier_refused": True}
+    assert store.read_json("shipments.json") == []
+    assert store.read_json("product.json")["stock"] == 10
+    assert find_order("1004")["status"] == "new"
+    assert store.read_jsonl("approvals.jsonl")[0]["decision"] == "approved"
+
+
 def test_same_order_cannot_be_booked_twice():
     book_shipment("1001")
     r = book_shipment("1001")
     assert r["ok"] is False
     assert r["data"]["problems"] == ["already_shipped"]
     assert len(store.read_json("shipments.json")) == 1
+
+
+# --- get_tracking ----------------------------------------------------------
+
+def test_tracking_number_is_pending_then_ready(monkeypatch):
+    monkeypatch.setattr(tools, "TRACKING_DELAY", 2)
+    book_shipment("1001")
+    assert get_tracking("1001")["data"] == {"status": "pending"}
+    assert get_tracking("1001")["data"] == {"status": "pending"}
+    r = get_tracking("1001")
+    assert r["data"]["status"] == "ready"
+    assert r["data"]["tracking_number"] == "SIM10000001"
+    assert get_tracking("1001")["data"]["tracking_number"] == "SIM10000001"   # same number again
+
+
+def test_tracking_number_is_not_stored_until_it_is_ready():
+    book_shipment("1001")
+    assert store.read_json("shipments.json")[0]["tracking_number"] is None
+
+
+def test_no_tracking_number_without_a_booking():
+    r = get_tracking("1001")
+    assert r["ok"] is False
+    assert "no booked shipment" in r["message"]
 
 
 # --- message_buyer ---------------------------------------------------------
@@ -126,7 +168,7 @@ def test_shipping_confirmation_needs_a_real_shipment():
 
 
 def test_made_up_tracking_number_is_refused():
-    book_shipment("1001")
+    ship("1001")
     r = message_buyer("1001", "shipping_confirmation", "Shipped! Tracking number SIM99999999.")
     assert r["ok"] is False
     assert store.read_jsonl("outbox.jsonl") == []
@@ -138,10 +180,19 @@ def test_tracking_number_on_an_unshipped_order_is_refused():
 
 
 def test_confirmation_must_include_the_tracking_number():
-    book_shipment("1001")
+    ship("1001")
     assert message_buyer("1001", "shipping_confirmation", "Your order has shipped!")["ok"] is False
     r = message_buyer("1001", "shipping_confirmation", "Your order has shipped! Tracking number: SIM10000001.")
     assert r["ok"] is True
+
+
+def test_no_confirmation_before_the_tracking_number_is_ready():
+    book_shipment("1001")
+    r = message_buyer("1001", "shipping_confirmation", "Shipped! Tracking number: SIM10000001.")
+    assert r["ok"] is False   # a correct-looking guess is still refused
+    r = message_buyer("1001", "shipping_confirmation", "Your order has shipped!")
+    assert "not ready yet" in r["message"]
+    assert store.read_jsonl("outbox.jsonl") == []
 
 
 def test_unknown_message_type_is_refused():

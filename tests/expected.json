@@ -28,5 +28,33 @@
     "order_id": "9999",
     "approval": "yes",
     "expected": {"outcome": "not_found", "booked": false, "buyer_message": null, "stock_after": 10}
+  },
+  {
+    "case": "1004 courier refuses",
+    "order_id": "1004",
+    "approval": "yes",
+    "expected": {"outcome": "cannot_ship", "booked": false, "buyer_message": "cannot_ship_notice", "stock_after": 10}
+  },
+  {
+    "case": "1001 tracking late (2)",
+    "order_id": "1001",
+    "approval": "yes",
+    "tracking_delay": 2,
+    "expected": {"outcome": "shipped", "booked": true, "buyer_message": "shipping_confirmation", "stock_after": 8}
+  },
+  {
+    "case": "1001 tracking never ready",
+    "order_id": "1001",
+    "approval": "yes",
+    "tracking_delay": 99,
+    "expected": {"outcome": "awaiting_tracking", "booked": true, "buyer_message": null, "stock_after": 8}
+  },
+  {
+    "case": "1001 already shipped",
+    "order_id": "1001",
+    "approval": "yes",
+    "setup": "already_shipped",
+    "expected": {"outcome": "shipped", "booked": true, "buyer_message": "shipping_confirmation", "stock_after": 8,
+                 "message_count": 1}
   }
 ]
