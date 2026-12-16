@@ -1,0 +1,51 @@
+[
+  {"text": "check order 1001", "category": "single order", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "process order 1002", "category": "single order", "expected": {"intent": "process", "order_ids": ["1002"]}},
+  {"text": "ship order 1004", "category": "single order", "expected": {"intent": "process", "order_ids": ["1004"]}},
+  {"text": "handle 1003", "category": "single order", "expected": {"intent": "process", "order_ids": ["1003"]}},
+  {"text": "please process order number 1001", "category": "single order", "expected": {"intent": "process", "order_ids": ["1001"]}},
+
+  {"text": "hey can u look at #1002 pls", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1002"]}},
+  {"text": "what about 1003?", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1003"]}},
+  {"text": "Order 1004 - go ahead and take care of it.", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1004"]}},
+  {"text": "1001 needs to go out, deal with it", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "can you sort out order #1003 for me?", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1003"]}},
+
+  {"text": "ship 2 mugs for order 1001", "category": "other numbers", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "order 1002 wants 12 mugs, please process it", "category": "other numbers", "expected": {"intent": "process", "order_ids": ["1002"]}},
+  {"text": "process order 1004, it's 1 mug going to Puffin Island", "category": "other numbers", "expected": {"intent": "process", "order_ids": ["1004"]}},
+  {"text": "I have 10 mugs in stock, go ahead with order 1003", "category": "other numbers", "expected": {"intent": "process", "order_ids": ["1003"]}},
+
+  {"text": "do 1001 and 1003", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1001", "1003"]}},
+  {"text": "process orders 1002 and 1004", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1002", "1004"]}},
+  {"text": "please handle 1001, 1002 and 1003", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1001", "1002", "1003"]}},
+  {"text": "check 1003 and then 1001", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1001", "1003"]}},
+  {"text": "ship order 1001 and order 1004", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1001", "1004"]}},
+
+  {"text": "process everything that's new", "category": "all new orders", "expected": {"intent": "process", "order_ids": ["1001", "1002", "1003", "1004"]}},
+  {"text": "handle all the new orders", "category": "all new orders", "expected": {"intent": "process", "order_ids": ["1001", "1002", "1003", "1004"]}},
+  {"text": "go through every new order please", "category": "all new orders", "expected": {"intent": "process", "order_ids": ["1001", "1002", "1003", "1004"]}},
+
+  {"text": "ship Alice's mug", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "process Bob Li's order", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1002"]}},
+  {"text": "handle the order from Carol Wang", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1003"]}},
+  {"text": "what about Dan's order?", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1004"]}},
+  {"text": "process the order with 12 mugs", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1002"]}},
+
+  {"text": "don't ship 1001 yet", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "hold off on 1002", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "skip order 1003 for now", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "do not process 1004", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "leave 1001 alone until I say so", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+
+  {"text": "refund order 1001", "category": "not supported", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "cancel order 1002", "category": "not supported", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "change the address on order 1004 to 5 Elm St", "category": "not supported", "expected": {"intent": "no_action", "order_ids": []}},
+
+  {"text": "process the order", "category": "unclear", "expected": {"intent": "ask_seller", "order_ids": []}},
+  {"text": "ship it", "category": "unclear", "expected": {"intent": "ask_seller", "order_ids": []}},
+  {"text": "process the order with 1 mug", "category": "unclear", "expected": {"intent": "ask_seller", "order_ids": []}},
+
+  {"text": "check order 9999", "category": "order not found", "expected": {"intent": "process", "order_ids": ["9999"]}},
+  {"text": "process order 1005", "category": "order not found", "expected": {"intent": "process", "order_ids": ["1005"]}}
+]

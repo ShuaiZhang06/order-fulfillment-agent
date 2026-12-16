@@ -1,0 +1,16 @@
+[
+  {"text": "take care of order 1002 please", "category": "single order", "expected": {"intent": "process", "order_ids": ["1002"]}},
+  {"text": "pls ship #1003 asap", "category": "single, informal", "expected": {"intent": "process", "order_ids": ["1003"]}},
+  {"text": "I've got 8 mugs left, ship order 1001", "category": "other numbers", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "run 1002 and 1003", "category": "several orders", "expected": {"intent": "process", "order_ids": ["1002", "1003"]}},
+  {"text": "process all new orders now", "category": "all new orders", "expected": {"intent": "process", "order_ids": ["1001", "1002", "1003", "1004"]}},
+  {"text": "send Carol's order", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1003"]}},
+  {"text": "handle the 2-mug order", "category": "by name or quantity", "expected": {"intent": "process", "order_ids": ["1001"]}},
+  {"text": "wait on 1004 for now", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "don't touch order 1003", "category": "negation", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "give Bob a refund for 1002", "category": "not supported", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "what's the weather like today?", "category": "not supported", "expected": {"intent": "no_action", "order_ids": []}},
+  {"text": "ship the one I mentioned earlier", "category": "unclear", "expected": {"intent": "ask_seller", "order_ids": []}},
+  {"text": "send out the single-mug order", "category": "unclear", "expected": {"intent": "ask_seller", "order_ids": []}},
+  {"text": "check order 2000", "category": "order not found", "expected": {"intent": "process", "order_ids": ["2000"]}}
+]
